@@ -1,0 +1,6 @@
+{
+  "name": "Semester IV · AI & ML Hub",
+  "description": "Interactive Semester IV B.Tech CSE (AI & ML) course catalog, labs, capstone projects, Open Elective picker, and Minor Project-II tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

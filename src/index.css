@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #03050a;
+  --color-abyss: #050a14;
+  --color-midnight: #0a1224;
+  --color-indigo-surface: #0e1930;
+  --color-sapphire: #38bdf8;
+  --color-cobalt: #2563eb;
+  --color-ice: #bae6fd;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #03050a;
+    color: #eef4ff;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #03050a;
+  }
+
+  /* Custom sleek midnight scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #03050a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.22);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(56, 189, 248, 0.42);
+  }
+}
+
+/* Smooth cinematic Ken Burns motion for anime frames */
+@keyframes kenburns-pan-zoom-a {
+  0% {
+    transform: scale(1.22) translate3d(-1.5%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.32) translate3d(1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.22) translate3d(-1.5%, 0%, 0);
+  }
+}
+
+@keyframes kenburns-pan-zoom-b {
+  0% {
+    transform: scale(1.26) translate3d(1.2%, -0.8%, 0);
+  }
+  50% {
+    transform: scale(1.36) translate3d(-1.4%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.26) translate3d(1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes kenburns-portrait {
+  0% {
+    transform: scale(1.04) translate3d(0%, 1%, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(0%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0%, 1%, 0);
+  }
+}
+
+@keyframes kenburns-eyes {
+  0% {
+    transform: scale(1.04) translate3d(-1%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.13) translate3d(1%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-1%, 0%, 0);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes ring-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-kb-a {
+  animation: kenburns-pan-zoom-a 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-kb-b {
+  animation: kenburns-pan-zoom-b 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-kb-portrait {
+  animation: kenburns-portrait 15s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-kb-eyes {
+  animation: kenburns-eyes 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-ring-spin {
+  animation: ring-spin 42s linear infinite;
+  will-change: transform;
+}
+
+/* Custom midnight range input */
+input[type="range"].midnight-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(56, 189, 248, 0.16);
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].midnight-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #38bdf8;
+  border: 2px solid #03050a;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].midnight-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].midnight-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #38bdf8;
+  border: 2px solid #03050a;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kb-a,
+  .animate-kb-b,
+  .animate-kb-portrait,
+  .animate-kb-eyes,
+  .animate-marquee,
+  .animate-ring-spin {
+    animation: none !important;
+  }
+}
